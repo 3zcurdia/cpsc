@@ -1,4 +1,58 @@
-module Cpsc
+module CPSC
   VERSION: String
-  # See the writing guide of rbs: https://github.com/ruby/rbs#guides
+
+  type recall = Hash[Symbol, untyped]
+
+  def self.recalls_by: (**untyped filters) -> Array[recall]
+  def self.each_recall_from: (**untyped filters) { (recall) -> void } -> Array[recall]
+                           | (**untyped filters) -> Enumerator[recall, Array[recall]]
+
+  class Error < StandardError
+  end
+
+  class HTTPError < Error
+    attr_reader status: Integer
+    attr_reader body: String?
+
+    def initialize: (String | Integer status, ?String? body) -> void
+  end
+
+  class ParseError < Error
+  end
+
+  class API
+    BASE_URL: String
+    RECALLS_PATH: String
+    FILTERS: Hash[Symbol, String]
+    DATE_FILTERS: Hash[Symbol, String]
+
+    def self.recalls_by: (**untyped filters) -> Array[recall]
+    def self.each_recall_from: (**untyped filters) { (recall) -> void } -> Array[recall]
+                             | (**untyped filters) -> Enumerator[recall, Array[recall]]
+
+    def initialize: (?client: Network::Client) -> void
+    def recalls_by: (?year: Integer | String | nil, **untyped filters) -> Array[recall]
+    def each_recall_from: (**untyped filters) { (recall) -> void } -> Array[recall]
+                        | (**untyped filters) -> Enumerator[recall, Array[recall]]
+  end
+
+  module Network
+    class UriBuilder
+      attr_reader base_url: String
+
+      def initialize: (String base_url) -> void
+      def build: (String path, ?query: Hash[untyped, untyped]) -> URI::Generic
+    end
+
+    class Client
+      DEFAULT_OPEN_TIMEOUT: Integer
+      DEFAULT_READ_TIMEOUT: Integer
+
+      attr_reader open_timeout: Integer
+      attr_reader read_timeout: Integer
+
+      def initialize: (String base_url, ?open_timeout: Integer, ?read_timeout: Integer) -> void
+      def get: (?String path, ?query: Hash[untyped, untyped]) -> Net::HTTPResponse
+    end
+  end
 end

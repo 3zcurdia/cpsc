@@ -1,24 +1,33 @@
-# -*- encoding: utf-8 -*-
-# stub: cpsc 0.1.1 ruby lib
+# frozen_string_literal: true
 
-Gem::Specification.new do |s|
-  s.name = "cpsc".freeze
-  s.version = "0.1.1".freeze
+require_relative "lib/cpsc/version"
 
-  s.required_rubygems_version = Gem::Requirement.new(">= 0".freeze) if s.respond_to? :required_rubygems_version=
-  s.metadata = { "changelog_uri" => "https://github.com/switchteamdev/cpsc/blob/main/CHANGELOG.md", "homepage_uri" => "https://github.com/switchteamdev/cpsc", "rubygems_mfa_required" => "true", "source_code_uri" => "https://github.com/switchteamdev/cpsc" } if s.respond_to? :metadata=
-  s.require_paths = ["lib".freeze]
-  s.authors = ["Luis Ezcurdia".freeze]
-  s.bindir = "exe".freeze
-  s.date = "2023-03-14"
-  s.description = "U.S. Consumer Product Safety Commission API wrapper".freeze
-  s.email = ["ing.ezcurdia@gmail.com".freeze]
-  s.homepage = "https://github.com/switchteamdev/cpsc".freeze
-  s.licenses = ["MIT".freeze]
-  s.required_ruby_version = Gem::Requirement.new(">= 3.0".freeze)
-  s.rubygems_version = "3.4.6".freeze
-  s.summary = "U.S. CPSC API wrapper".freeze
+Gem::Specification.new do |spec|
+  spec.name = "cpsc"
+  spec.version = CPSC::VERSION
+  spec.authors = ["Luis Ezcurdia Razo"]
+  spec.email = ["ing.ezcurdia@gmail.com"]
+  spec.license = "MIT"
 
-  s.installed_by_version = "3.6.9".freeze
+  spec.summary = "U.S. Consumer Product Safety Commission (CPSC) recalls API wrapper"
+  spec.description = "A dependency-free Ruby client for the U.S. Consumer Product Safety Commission " \
+                     "recalls REST API (saferproducts.gov)."
+  spec.homepage = "https://github.com/3zcurdia/cpsc"
+  spec.required_ruby_version = ">= 3.3"
+
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
+  spec.metadata["bug_tracker_uri"] = "#{spec.homepage}/issues"
+  spec.metadata["rubygems_mfa_required"] = "true"
+
+  # Specify which files should be added to the gem when it is released.
+  # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
+  spec.files = Dir.chdir(__dir__) do
+    `git ls-files -z`.split("\x0").reject do |f|
+      f.match(%r{\A(?:(?:bin|test|spec|features)/|\.(?:git|github|rubocop)|Gemfile|Rakefile|mise\.toml|AGENTS\.md)})
+    end
+  end
+  spec.bindir = "exe"
+  spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
+  spec.require_paths = ["lib"]
 end
-
